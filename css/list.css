@@ -1,0 +1,160 @@
+/* Clay Briefs V2 - Brief List Page */
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.list-header h1 {
+  font-size: 1.5rem;
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.search-input {
+  min-width: 240px;
+  position: relative;
+}
+
+.search-input .input {
+  padding-left: 2.2rem;
+}
+
+[dir="rtl"] .search-input .input {
+  padding-left: 0.75rem;
+  padding-right: 2.2rem;
+}
+
+.search-input svg {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+[dir="rtl"] .search-input svg {
+  left: auto;
+  right: 0.7rem;
+}
+
+.filter-select {
+  min-width: 140px;
+}
+
+.filter-select .select {
+  font-size: 0.85rem;
+  padding: 0.5rem 2rem 0.5rem 0.6rem;
+}
+
+/* ===== TABLE ===== */
+.briefs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.briefs-table th {
+  text-align: start;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.briefs-table th:hover {
+  color: var(--text);
+}
+
+.briefs-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.briefs-table tbody tr {
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.briefs-table tbody tr:hover {
+  background: var(--bg-card-hover);
+}
+
+.brief-id-cell {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.brief-name-cell {
+  font-weight: 500;
+  color: var(--text);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brief-family-cell {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.brief-designer-cell {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.brief-date-cell {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Count */
+.list-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .list-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .list-toolbar {
+    flex-direction: column;
+  }
+  .search-input {
+    min-width: 100%;
+  }
+  .filter-select {
+    min-width: 100%;
+  }
+  .brief-family-cell,
+  .brief-date-cell {
+    display: none;
+  }
+}

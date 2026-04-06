@@ -1,0 +1,260 @@
+/* Clay Briefs V2 - Brief Editor */
+
+.editor-page {
+  padding: 1.5rem 0 6rem;
+}
+
+.editor-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Top bar */
+.editor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.editor-topbar-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* View mode */
+.editor-name-display {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: var(--space-xs);
+}
+
+.rt-display {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.rt-display p {
+  margin-bottom: 0.5rem;
+}
+
+.rt-display ul, .rt-display ol {
+  padding-inline-start: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.rt-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.meta-value {
+  font-size: 0.9rem;
+  color: var(--text);
+  padding-top: 2px;
+}
+
+.view-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.view-link-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background var(--transition);
+}
+
+.view-link-item:hover {
+  background: rgba(87, 68, 255, 0.15);
+}
+
+/* Back button */
+.editor-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0.4rem 0;
+  margin-bottom: var(--space-lg);
+  font-family: inherit;
+  transition: color var(--transition);
+}
+
+.editor-back:hover {
+  color: var(--text);
+}
+
+.editor-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+[dir="rtl"] .editor-back svg {
+  transform: scaleX(-1);
+}
+
+/* Header */
+.editor-header {
+  margin-bottom: var(--space-xl);
+}
+
+.editor-brief-id {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-xs);
+}
+
+.editor-name-input {
+  width: 100%;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 0.4rem 0;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition);
+  font-family: inherit;
+  line-height: 1.3;
+}
+
+.editor-name-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.editor-name-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.editor-family {
+  margin-top: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Meta row */
+.editor-meta {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.editor-meta .form-group {
+  min-width: 180px;
+  flex: 1;
+}
+
+/* Sections */
+.editor-section {
+  margin-bottom: var(--space-xl);
+}
+
+.editor-section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.editor-section-title svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.5;
+}
+
+/* Links section */
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.link-item .input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+}
+
+.link-item .input:focus {
+  box-shadow: none;
+}
+
+.link-remove {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all var(--transition);
+  display: flex;
+}
+
+.link-remove:hover {
+  color: var(--red);
+  background: rgba(228,54,50,0.08);
+}
+
+.link-remove svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Delete section */
+.editor-danger-zone {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--border-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .editor-container {
+    padding: 0 1rem;
+  }
+  .editor-meta {
+    flex-direction: column;
+  }
+  .editor-name-input {
+    font-size: 1.3rem;
+  }
+}

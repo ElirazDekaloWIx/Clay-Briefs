@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clay-briefs-v2",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/user/Desktop/Code/Clay Briefs V2/serve.cjs"],
+      "port": 8092
+    }
+  ]
+}

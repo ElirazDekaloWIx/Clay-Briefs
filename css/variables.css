@@ -1,0 +1,65 @@
+/* Clay Briefs V2 - Design Tokens (Light Theme based on V1) */
+
+:root {
+  /* Backgrounds */
+  --bg: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F5F5F5;
+  --bg-surface: #F0F0F0;
+
+  /* Text */
+  --text: #1A1A1A;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+
+  /* Accent Colors (kept from V1) */
+  --accent: #5744FF;
+  --accent-light: #7B6BFF;
+  --accent-bg: rgba(87, 68, 255, 0.08);
+  --pink: #F383AE;
+  --green: #09D37F;
+  --yellow: #E9B444;
+  --red: #E43632;
+
+  /* Status Colors */
+  --status-draft: #999999;
+  --status-in-progress: #E9B444;
+  --status-review: #5744FF;
+  --status-done: #09D37F;
+
+  /* Borders */
+  --border: #E0E0E0;
+  --border-light: #EEEEEE;
+
+  /* Radius */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+
+  /* Shadow */
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.1);
+
+  /* Fonts */
+  --font-he: 'Rubik', 'Segoe UI', sans-serif;
+  --font-en: 'Inter', 'Segoe UI', sans-serif;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Editor */
+  --editor-toolbar-bg: #FFFFFF;
+  --editor-toolbar-border: #E0E0E0;
+  --input-bg: #FFFFFF;
+  --input-border: #D0D0D0;
+  --input-focus-border: #5744FF;
+  --input-placeholder: #AAAAAA;
+}

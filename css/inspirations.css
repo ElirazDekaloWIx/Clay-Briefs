@@ -1,0 +1,437 @@
+/* Clay Briefs V2 - Inspirations Board */
+
+.inspo-board {
+  position: relative;
+}
+
+.inspo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  min-height: 80px;
+  align-items: flex-start;
+}
+
+.inspo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  flex: 0 0 auto;
+  max-width: 280px;
+}
+
+.inspo-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.inspo-card.sortable-ghost {
+  opacity: 0.4;
+  border: 2px dashed var(--accent);
+}
+
+.inspo-card.sortable-chosen {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Drag handle */
+.inspo-handle {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--transition);
+  z-index: 2;
+  background: rgba(255,255,255,0.85);
+  border-radius: 4px;
+}
+
+[dir="rtl"] .inspo-handle {
+  left: auto;
+  right: 6px;
+}
+
+.inspo-card:hover .inspo-handle {
+  opacity: 1;
+}
+
+.inspo-handle svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Delete button */
+.inspo-delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: all var(--transition);
+  z-index: 2;
+}
+
+[dir="rtl"] .inspo-delete {
+  right: auto;
+  left: 6px;
+}
+
+.inspo-card:hover .inspo-delete {
+  opacity: 1;
+}
+
+.inspo-delete:hover {
+  color: var(--red);
+  background: rgba(228,54,50,0.12);
+}
+
+.inspo-delete svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Image card - natural proportions, no fixed container */
+.inspo-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.inspo-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.inspo-image:hover {
+  opacity: 0.9;
+}
+
+/* Link badge on images */
+.inspo-image-link-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  z-index: 2;
+  transition: background var(--transition);
+}
+
+.inspo-image-link-badge:hover {
+  background: var(--accent-light);
+}
+
+[dir="rtl"] .inspo-image-link-badge {
+  right: auto;
+  left: 6px;
+}
+
+/* Thumbnail loading state */
+.inspo-thumb-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  min-height: 80px;
+}
+
+.inspo-loading-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Platform badge (YouTube, Instagram, etc.) */
+.inspo-platform-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  z-index: 2;
+  letter-spacing: 0.05em;
+}
+
+/* Image footer (caption + link btn) */
+.inspo-image-footer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.inspo-add-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.inspo-add-link-btn:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.inspo-add-link-btn.has-link {
+  color: var(--accent);
+}
+
+/* Caption */
+.inspo-caption {
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+  resize: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.inspo-caption::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* Link card */
+.inspo-link-card {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+}
+
+.inspo-link-url {
+  font-size: 0.7rem;
+  color: var(--accent);
+  word-break: break-all;
+  line-height: 1.3;
+  max-height: 2.6em;
+  overflow: hidden;
+}
+
+.inspo-link-title {
+  font-size: 0.8rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Note card */
+.inspo-note-card {
+  padding: var(--space-md);
+  min-width: 160px;
+  background: #FFFDE7;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.inspo-note-content {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+  line-height: 1.5;
+}
+
+/* Paste zone */
+.inspo-paste-zone {
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: text;
+  transition: all var(--transition);
+  margin-top: var(--space-md);
+  background: var(--accent-bg);
+  outline: none;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  caret-color: transparent;
+  user-select: none;
+}
+
+.inspo-paste-zone:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(87, 68, 255, 0.15);
+  background: rgba(87, 68, 255, 0.12);
+}
+
+.inspo-paste-zone-text {
+  pointer-events: none;
+}
+
+/* Drop zone */
+.inspo-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: all var(--transition);
+  margin-top: var(--space-md);
+  cursor: pointer;
+}
+
+.inspo-dropzone:hover,
+.inspo-dropzone.drag-over {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.inspo-dropzone-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+  opacity: 0.5;
+}
+
+/* Add buttons */
+.inspo-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  cursor: zoom-out;
+}
+
+.lightbox-overlay.active {
+  opacity: 1;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 90vw;
+  max-height: 90vh;
+  cursor: default;
+}
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+}
+
+.lightbox-caption {
+  color: #eee;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.lightbox-link {
+  color: var(--accent-light);
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  z-index: 301;
+  transition: background var(--transition);
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.lightbox-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 768px) {
+  .inspo-card {
+    max-width: 200px;
+  }
+}
